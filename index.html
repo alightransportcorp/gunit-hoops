@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GUnit Hoops">
+<meta name="theme-color" content="#142e63">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>GUnit Hoops</title>
+<style>
+#dash-root{--dash-gutter:0;background:#0a1226}
+.gh{--bg:#0a1226;--panel:#131f3d;--panel2:#1c2c52;--line:#24365f;--baby:#a9d6f7;--white:#fff;--grey:#9aa7c2;--navy:#0a1226;--nav:#0e1932;color-scheme:dark;
+display:flex;flex-direction:column;min-height:100vh;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+.gh *{box-sizing:border-box}
+.gh p,.gh h1,.gh h2{margin:0}
+.gh-top{background:linear-gradient(160deg,#142e63,#21488a);padding:18px max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px))}
+.gh-col{width:100%;max-width:680px;margin:0 auto}
+.gh-top .gh-col{display:flex;align-items:center;gap:14px}
+.gh-logo{flex:none;width:56px;height:56px;border-radius:16px;background:#0a1226;display:flex;align-items:center;justify-content:center}
+.gh-hello{flex:1;min-width:0}
+.gh-hello h1{font-size:23px;font-weight:800;color:#fff}
+.gh-hello p{color:#a9d6f7;font-size:15px;margin-top:2px}
+.gh-round{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:rgba(169,214,247,.18);color:#fff;font-size:24px;cursor:pointer}
+.gh-main{flex:1;padding:14px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.gh-sec{display:flex;flex-direction:column;gap:12px;animation:none}
+.gh-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gh-stat{background:var(--panel);border-radius:18px;padding:16px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.gh-stat b{font-size:23px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gh-stat span,.gh-label{color:var(--grey);font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.gh-label{font-size:13px;padding:8px 4px 0}
+.gh-list{display:flex;flex-direction:column;gap:12px}
+.gh-card{background:var(--panel);border-radius:20px;min-width:0}
+.gh-row{display:flex;align-items:center;gap:12px;padding:16px 14px;list-style:none;cursor:default}
+summary.gh-row{cursor:pointer;border-radius:20px}
+summary.gh-row::-webkit-details-marker{display:none}
+summary.gh-row::after{content:"\25B8";color:var(--grey);font-size:13px;transition:transform .2s}
+details[open]>summary.gh-row::after{transform:rotate(90deg)}
+.gh-pill{flex:none;min-width:78px;text-align:center;background:var(--panel2);color:var(--baby);border-radius:13px;padding:11px 8px;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.gh-pill.rank{min-width:46px;font-size:17px}
+.gh-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.gh-title{font-size:16px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.gh-sub{color:var(--grey);font-size:13px;line-height:1.35}
+.gh-chip{flex:none;background:var(--panel2);color:var(--baby);border-radius:99px;padding:7px 12px;font-size:13px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.gh-chip.solid{background:var(--baby);color:var(--navy)}
+.gh-detail{border-top:1px solid var(--line);margin:0 14px;padding:12px 0 14px;display:grid;grid-template-columns:minmax(0,1fr) repeat(3,auto);gap:10px 14px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.gh-detail i{font-style:normal;color:var(--grey);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;text-align:right}
+.gh-detail i:first-child{text-align:left}
+.gh-detail span{text-align:right}
+.gh-detail span.team{text-align:left;font-weight:700;overflow-wrap:anywhere}
+.gh-plays{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.gh-controls{display:flex;flex-wrap:wrap;gap:10px}
+.gh-controls label{flex:1 1 150px;display:flex;flex-direction:column;gap:6px;background:var(--panel);border-radius:16px;padding:10px 14px;color:var(--grey);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;min-width:0}
+.gh select{width:100%;background-color:var(--panel2);color:var(--white);border:0;border-radius:10px;padding:10px;font:600 15px inherit;font-family:inherit}
+.gh-controls label.gh-switch{flex-direction:row;align-items:center;justify-content:space-between;min-height:52px;color:var(--white);font-size:14px;letter-spacing:0;text-transform:none}
+.gh-switch input{appearance:none;-webkit-appearance:none;flex:none;width:48px;height:28px;border-radius:99px;background:var(--panel2);position:relative;cursor:pointer;margin:0}
+.gh-switch input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.gh-switch input:checked{background:var(--baby)}
+.gh-switch input:checked::after{transform:translateX(20px);background:var(--navy)}
+.gh-btn{align-self:center;background:var(--panel2);border:0;border-radius:99px;color:var(--baby);font:inherit;font-size:14px;font-weight:700;min-height:46px;padding:0 24px;cursor:pointer}
+.gh-note{color:var(--grey);font-size:12.5px;line-height:1.5;text-align:center;padding:4px 8px}
+.gh-warn{background:var(--panel);border:1px solid var(--baby);border-radius:16px;padding:12px 14px;font-size:13px;line-height:1.45;margin-bottom:12px}
+.gh-empty{background:var(--panel);border-radius:20px;padding:22px;color:var(--grey);text-align:center}
+.gh-nav{position:sticky;bottom:0;z-index:5;background:var(--nav);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+.gh-nav .gh-col{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.gh-tab{background:none;border:0;border-radius:16px;color:var(--grey);font:inherit;font-size:12px;font-weight:700;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;transition:background-color .2s,color .2s}
+.gh-tab em{font-style:normal;font-size:22px;line-height:1;filter:grayscale(1);opacity:.7}
+.gh-tab[aria-selected="true"]{background:var(--panel2);color:var(--baby)}
+.gh-tab[aria-selected="true"] em{filter:none;opacity:1}
+.gh button:active{transform:scale(.96)}
+.gh button:focus-visible,.gh select:focus-visible,.gh input:focus-visible,.gh summary:focus-visible{outline:2px solid var(--baby);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.gh-sec:not([hidden]){animation:gh-in .25s ease-out}.gh button{transition:transform .1s,background-color .2s}}
+@keyframes gh-in{from{transform:translateY(8px);opacity:.4}to{transform:none;opacity:1}}
+@media (max-width:380px){.gh-pill{min-width:68px;font-size:12.5px}.gh-stat b{font-size:20px}.gh-tab{font-size:11px}}
+.gh.light{--bg:#f1f5fc;--panel:#fff;--panel2:#e2eefb;--line:#d6e0ef;--baby:#1d4f91;--white:#101c38;--grey:#5a6783;--navy:#fff;--nav:#fff;color-scheme:light}
+#dash-root:has(.gh.light){background:#f1f5fc}
+.gh.light .gh-card,.gh.light .gh-stat,.gh.light .gh-controls label,.gh.light .gh-empty{box-shadow:0 2px 10px rgba(20,46,99,.08)}
+.gh.light .i-sun,.gh:not(.light) .i-moon{display:none}
+.gh-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--panel);border-radius:16px;padding:4px}
+.gh-seg button{background:none;border:0;border-radius:12px;color:var(--grey);font:inherit;font-size:13px;font-weight:700;min-height:44px;cursor:pointer}
+.gh-seg button[aria-pressed="true"]{background:var(--baby);color:var(--navy)}
+.gh-view{display:flex;flex-direction:column;gap:12px}
+.gh-seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gh-search{width:100%;background:var(--panel);color:var(--white);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font:600 16px inherit;font-family:inherit}
+.gh-search::placeholder{color:var(--grey)}
+.gh-results{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.gh-results>i{text-align:left}
+.gh-result{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.gh-detail .gh-result span{text-align:left}
+.gh-badge{min-width:36px;text-align:center;border-radius:99px;padding:6px 11px;font-size:13px;background:var(--panel2);color:var(--grey)}
+.gh-badge.win{background:#1f9d5c;color:#fff}
+.gh-badge.loss{background:#d64545;color:#fff}
+.gh [hidden]{display:none!important}
+@media print{.gh-sec[hidden],.gh-view[hidden]{display:flex!important}.gh-nav,.gh-controls,.gh-btn,.gh-round{display:none}}
+
+html,body{margin:0;padding:0;background:#0a1226}
+:root:has(.gh.light),:root:has(.gh.light) body{background:#f1f5fc}
+.gh{min-height:100vh;min-height:100dvh}
+.gh-top{padding-top:calc(18px + env(safe-area-inset-top,0px))}
+.gh-nav{position:fixed;left:0;right:0}
+.gh-main{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.dash-select{cursor:pointer}
+#updated{text-align:center;margin-top:14px}
+@keyframes gh-spin{to{transform:rotate(360deg)}}
+.gh-round.spin{animation:gh-spin .8s linear infinite}
+</style>
+</head>
+<body>
+<div id="dash-root">
+<div class="gh">
+  <header class="gh-top"><div class="gh-col">
+    <div class="gh-logo" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#a9d6f7" stroke-width="2.4"><circle cx="18" cy="18" r="14"/><path d="M4 18h28M18 4v28M8 8c6 5 6 15 0 20M28 8c-6 5-6 15 0 20"/></svg></div>
+    <div class="gh-hello"><h1>GUnit Hoops</h1><p data-draw="day" data-source="today">—</p></div>
+    <button type="button" class="gh-round" id="theme" aria-label="Switch between dark and light mode" aria-pressed="false"><span class="i-sun" aria-hidden="true">&#9728;&#65038;</span><span class="i-moon" aria-hidden="true">&#9790;&#65038;</span></button>
+    <button type="button" class="gh-round" id="refresh" aria-label="Refresh">&#8635;</button>
+  </div></header>
+
+  <main class="gh-main"><div class="gh-col">
+    <p class="gh-warn" id="stale" hidden>Today's book lines haven't been filled in yet, so lines and plays may be wrong. They normally fill around 7:45 AM ET.</p>
+
+    <section class="gh-sec" id="schedule">
+      <div class="gh-stats">
+        <div class="gh-stat"><b data-draw="n-games" data-source="summary">—</b><span>Games</span></div>
+        <div class="gh-stat"><b data-draw="n-plays" data-source="summary">—</b><span>Plays</span></div>
+        <div class="gh-stat"><b data-draw="n-rec" data-source="record">—</b><span>Record</span></div>
+      </div>
+      <div class="gh-controls"><label class="gh-switch">Hide games that have already started<input type="checkbox" id="hide-started"></label></div>
+      <h2 class="gh-label" data-draw="label">—</h2>
+      <div class="gh-list" data-draw="sched" data-source="today plays results"></div>
+      <p class="gh-note">Tap a game for lines and plays. Times are Eastern. * marks a neutral court.</p>
+    </section>
+
+    <section class="gh-sec" id="variances" hidden>
+      <div class="gh-controls">
+        <label>Time of day <select id="window" data-draw="window" data-source="plays"></select></label>
+        <label>Start time <select id="exact" data-draw="exact" data-source="plays"></select></label>
+      </div>
+      <h2 class="gh-label">Biggest variances</h2>
+      <div class="gh-list" data-draw="vars" data-source="plays"></div>
+      <button type="button" class="gh-btn" id="more">Show all / top 15</button>
+      <p class="gh-note">Gap is the distance between Greg's number and the book's. Lines are for the side being played.</p>
+    </section>
+
+    <section class="gh-sec" id="top" hidden>
+      <h2 class="gh-label">Top 10 plays</h2>
+      <p class="gh-warn" id="below" hidden>Some of these come from groups where Greg has won less than 52.4%, the usual break-even at -110 odds. Check the record on each card.</p>
+      <div class="gh-list" data-draw="top" data-source="top10"></div>
+      <p class="gh-note">Ranked by Greg's record for that bet type and gap size. Short records are pulled toward 50% by adding 5 wins and 5 losses. Ties go to the bigger gap.</p>
+    </section>
+
+    <section class="gh-sec" id="records" hidden>
+      <div class="gh-seg two" role="group" aria-label="Records view">
+        <button type="button" data-view="r-results" aria-pressed="true">Results</button>
+        <button type="button" data-view="r-teams" aria-pressed="false">Teams</button>
+      </div>
+      <div class="gh-view" id="r-results">
+      <div class="gh-seg" role="group" aria-label="Time period">
+        <button type="button" data-period="yesterday" aria-pressed="false">Yesterday</button>
+        <button type="button" data-period="week" aria-pressed="false">Last 7 days</button>
+        <button type="button" data-period="all" aria-pressed="true">All time</button>
+      </div>
+      <div class="gh-stats">
+        <div class="gh-stat"><b data-draw="p-record" data-source="periods">—</b><span>Record</span></div>
+        <div class="gh-stat"><b data-draw="p-pct" data-source="periods">—</b><span>Win %</span></div>
+        <div class="gh-stat"><b data-draw="p-pending" data-source="periods">—</b><span>Pending</span></div>
+      </div>
+      <h2 class="gh-label">Overall</h2>
+      <div class="gh-card" data-draw="rec-all" data-source="periods"></div>
+      <h2 class="gh-label">Gap of 0.5 to 4.5</h2>
+      <div class="gh-card" data-draw="rec-low" data-source="periods"></div>
+      <h2 class="gh-label">Gap of 5 to 9.5</h2>
+      <div class="gh-card" data-draw="rec-mid" data-source="periods"></div>
+      <h2 class="gh-label">Gap of 10 or more</h2>
+      <div class="gh-card" data-draw="rec-high" data-source="periods"></div>
+      <h2 class="gh-label">Day by day</h2>
+      <div class="gh-list" data-draw="days" data-source="days"></div>
+      <p class="gh-note">Tracking began 11/27. Last 7 days covers the 7 days before today. Final scores are graded overnight. Win % leaves out pushes.</p>
+      </div>
+      <div class="gh-view" id="r-teams" hidden>
+        <div class="gh-seg" role="group" aria-label="How many teams">
+          <button type="button" data-count="10" aria-pressed="true">Top 10</button>
+          <button type="button" data-count="20" aria-pressed="false">Top 20</button>
+          <button type="button" data-count="0" aria-pressed="false">All teams</button>
+        </div>
+        <input class="gh-search" id="team-search" type="search" placeholder="Search a team" aria-label="Search a team" autocomplete="off">
+        <div class="gh-list" data-draw="teams" data-source="teams"></div>
+        <p class="gh-note">Each record counts every graded play in that team's games. "On" and "Against" are spread picks. Short records are pulled toward 50% when ranking, so one win doesn't outrank a longer run. Tracking began 11/27.</p>
+      </div>
+    </section>
+    <p class="gh-note" id="updated">Loading…</p>
+  </div></main>
+
+  <nav class="gh-nav" role="tablist"><div class="gh-col">
+    <button type="button" class="gh-tab" role="tab" data-tab="schedule" aria-selected="true"><em aria-hidden="true">&#127936;</em>Today's Games</button>
+    <button type="button" class="gh-tab" role="tab" data-tab="variances" aria-selected="false"><em aria-hidden="true">&#128202;</em>Variances</button>
+    <button type="button" class="gh-tab" role="tab" data-tab="top" aria-selected="false"><em aria-hidden="true">&#11088;</em>Top 10</button>
+    <button type="button" class="gh-tab" role="tab" data-tab="records" aria-selected="false"><em aria-hidden="true">&#128200;</em>Records</button>
+  </div></nav>
+</div>
+</div>
+<script>
+// Loads the sheet feed and redraws the screens.
+const API_URL = 'https://script.google.com/macros/s/AKfycbx9h1xqT6v6duhNWzrJRoBiWpZAsXWBipLNq7Z3j9C6OZ1q3OkpgRNoxQJ0zyAz7qmrkg/exec';
+(() => {
+  const loaders = {}, calcs = {}, draws = {}, watchers = [];
+  let feed = null, failed = false, busy = null, memo = {};
+  try { feed = JSON.parse(localStorage.getItem('gh-feed')); } catch (e) {}
+  const trim = (rows) => rows.map((r) => { const c = r.slice(); while (c.length && c[c.length - 1] === '') c.pop(); return c; });
+  const compute = (id) => {
+    if (calcs[id]) {
+      const inputs = calcs[id].inputs.map((i) => dash.data(i));
+      const bad = inputs.find((s) => s.status !== 'ok');
+      return bad ? { status: bad.status, data: [] } : { status: 'ok', data: calcs[id].fn(...inputs.map((s) => s.data)) };
+    }
+    if (!feed) return { status: failed ? 'error' : 'loading', data: [] };
+    try { return { status: 'ok', data: loaders[id].fn({ answer: { values: trim(feed[id]) } }).rows }; }
+    catch (e) { return { status: 'error', data: [] }; }
+  };
+  const run = (name) => { for (const n of document.querySelectorAll('[data-draw="' + name + '"]')) draws[name](n); };
+  const render = () => {
+    memo = {};
+    for (const name of Object.keys(draws)) run(name);
+    for (const fn of watchers) fn();
+    for (const n of document.querySelectorAll('#updated')) {
+      const when = feed && new Date(feed.updated).toLocaleString('en-US', { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+      n.textContent = failed ? (when ? "Couldn't update. Showing data from " + when + '.' : "Couldn't load. Check your connection and tap refresh.") : when ? 'Updated ' + when : 'Loading…';
+    }
+  };
+  const load = () => {
+    if (busy) return busy;
+    for (const b of document.querySelectorAll('#refresh')) b.classList.add('spin');
+    busy = fetch(API_URL + (API_URL.includes('?') ? '&' : '?') + 't=' + Date.now())
+      .then((r) => r.json())
+      .then((d) => {
+        if (!d.today) throw new Error(d.error || 'No data');
+        feed = d; failed = false;
+        try { localStorage.setItem('gh-feed', JSON.stringify(d)); } catch (e) {}
+      })
+      .catch(() => { failed = true; })
+      .finally(() => { busy = null; for (const b of document.querySelectorAll('#refresh')) b.classList.remove('spin'); render(); });
+    return busy;
+  };
+  window.dash = {
+    loader: (id, o) => { loaders[id] = o; },
+    calc: (id, o) => { calcs[id] = o; },
+    data: (id) => memo[id] || (memo[id] = compute(id)),
+    draw: (name, fn) => { if (fn) draws[name] = fn; else if (draws[name]) run(name); },
+    onData: (fn) => { watchers.push(fn); },
+    refresh: () => load(),
+    setLink: (id) => { history.replaceState(null, '', '#' + id); window.scrollTo(0, 0); },
+  };
+  window.startApp = () => {
+    render(); load();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+    setInterval(() => { if (!document.hidden) load(); }, 300000);
+  };
+})();
+</script>
+<script>
+const values = (answer) => {
+  if (!answer || !Array.isArray(answer.values)) throw new Error(typeof answer === 'string' ? answer : 'The sheet returned no values');
+  return answer.values;
+};
+dash.loader('today', { description: "One row per team from Today's Lines. Time is carried to both teams of a game.", fn: ({ answer }) => {
+  if (!answer || !Array.isArray(answer.values)) throw new Error(typeof answer === 'string' ? answer : 'The sheet returned no values');
+  const v = answer.values;
+  const date = (v[0] && v[0][9]) || '';
+  const body = v.slice(1).map((r, i) => ({ r, i })).filter((x) => x.r[1]);
+  let time = '';
+  const rows = body.map(({ r }, n) => {
+    if (n % 2 === 0) time = r[0] || '';
+    return { key: String(n + 1), game: Math.floor(n / 2) + 1, time: r[0] || '', start: time, team: r[1], greg: r[2] || '', book: r[3] || '', variance: r[4] || '', play: r[5] || '', date };
+  });
+  return { columns: ['key', 'game', 'time', 'start', 'team', 'greg', 'book', 'variance', 'play', 'date'], rows };
+} });
+dash.loader('inputs', { description: 'Team names last written to the Inputs tab, used to tell whether lines are current.', fn: ({ answer }) => {
+  const v = (answer && answer.values) || [];
+  return { columns: ['team'], rows: v.filter((r) => r[1]).map((r) => ({ team: r[1] })) };
+} });
+dash.loader('record', { description: 'The Record tab as one row per group and bet type.', fn: ({ answer }) => {
+  if (!answer || !Array.isArray(answer.values)) throw new Error(typeof answer === 'string' ? answer : 'The sheet returned no values');
+  let group = 'Overall';
+  const rows = [];
+  for (const r of answer.values) {
+    if (!r.length || !r[0]) continue;
+    if (/^Variance/i.test(r[0])) { group = r[0].replace(/^Variance\s*/i, ''); continue; }
+    if (r[0] === 'Overall') continue;
+    const bet = /^Spread/i.test(r[0]) ? 'Spreads' : /^Total/i.test(r[0]) ? 'Totals' : 'All plays';
+    rows.push({ key: group + ' ' + bet, group, bet, wins: r[1] || '0', losses: r[2] || '0', pushes: r[3] || '0', win_pct: r[4] || '—', pending: r[5] || '0', record: (r[1] || '0') + '-' + (r[2] || '0') });
+  }
+  return { columns: ['key', 'group', 'bet', 'wins', 'losses', 'pushes', 'win_pct', 'pending', 'record'], rows };
+} });
+
+dash.loader('results', { description: 'One row per tracked play from the Results tab.', fn: ({ answer }) => {
+  if (!answer) throw new Error('The sheet returned nothing');
+  const v = answer.values || [];
+  return { columns: ['key', 'date', 'team1', 'team2', 'type', 'play', 'pick', 'tier', 'result', 'letter'], rows: v.filter((r) => r[0] && r[4]).map((r, i) => {
+    const line = Number(r[5]), result = r[11] || 'Pending';
+    const shown = r[5] === undefined || r[5] === '' ? '' : ' ' + (r[3] === 'Spread' && line > 0 ? '+' : '') + r[5];
+    return { key: String(i + 1), date: r[0], team1: r[1] || '', team2: r[2] || '', type: r[3] || '', play: r[4], pick: r[4] + shown, tier: r[8] || '', result, letter: { Win: 'W', Loss: 'L', Push: 'P' }[result] || 'Pending' };
+  }) };
+} });
+dash.calc('periods', { title: 'Records by period', description: "Wins, losses, pushes and pending plays for yesterday, the 7 days before today (Eastern time) and all time.", inputs: ['results'], fn: (results) => {
+  const dayNo = (y, m, d) => Date.UTC(y, m - 1, d) / 86400000;
+  const p = {};
+  for (const x of new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date())) p[x.type] = Number(x.value);
+  const today = dayNo(p.year, p.month, p.day);
+  const age = (date) => { const [m, d, y] = String(date).split('/').map(Number); return today - dayNo(y, m, d); };
+  const periods = [['yesterday', (r) => age(r.date) === 1], ['week', (r) => age(r.date) >= 1 && age(r.date) <= 7], ['all', () => true]];
+  const out = [];
+  for (const [period, inPeriod] of periods) {
+    const rows = results.filter(inPeriod);
+    for (const group of ['Overall', '0 to 4.5', '5 to 9.5', '10+']) for (const bet of ['All plays', 'Spreads', 'Totals']) {
+      const set = rows.filter((r) => (group === 'Overall' || r.tier === group) && (bet === 'All plays' || (bet === 'Spreads') === (r.type === 'Spread')));
+      const n = (result) => set.filter((r) => r.result === result).length;
+      const wins = n('Win'), losses = n('Loss');
+      out.push({ key: period + ' ' + group + ' ' + bet, period, group, bet, wins, losses, pushes: n('Push'), pending: n('Pending'), plays: set.length, record: wins + '-' + losses, win_pct: wins + losses ? (100 * wins / (wins + losses)).toFixed(1) + '%' : '—' });
+    }
+  }
+  return out;
+} });
+dash.calc('days', { title: 'Records by day', description: 'Wins and losses for each tracked date, newest first.', inputs: ['results'], fn: (results) => {
+  const sortable = (date) => { const [m, d, y] = String(date).split('/').map(Number); return y * 10000 + m * 100 + d; };
+  return [...new Set(results.map((r) => r.date))].sort((a, b) => sortable(b) - sortable(a)).map((date) => {
+    const set = results.filter((r) => r.date === date);
+    const tally = (type) => { const s = set.filter((r) => !type || r.type === type); return { w: s.filter((r) => r.result === 'Win').length, l: s.filter((r) => r.result === 'Loss').length }; };
+    const all = tally(), sp = tally('Spread'), to = tally('Total');
+    return { key: date, date, record: all.w + '-' + all.l, win_pct: all.w + all.l ? (100 * all.w / (all.w + all.l)).toFixed(1) + '%' : '—', spreads: sp.w + '-' + sp.l, totals: to.w + '-' + to.l, pending: set.filter((r) => r.result === 'Pending').length };
+  });
+} });
+
+dash.calc('teams', { title: 'Records by team', description: "Every play in a game involving the team. Spread plays are split into picks on the team and picks against it. Ranked by (wins + 5) / (wins + losses + 10).", inputs: ['results'], fn: (results) => {
+  const clean = (name) => String(name).replace(/\*/g, '').trim();
+  const teams = new Map();
+  for (const r of results) {
+    if (r.result === 'Pending') continue;
+    for (const raw of [r.team1, r.team2]) {
+      const name = clean(raw), id = name.toUpperCase();
+      if (!id) continue;
+      if (!teams.has(id)) teams.set(id, { team: name, all: [0, 0, 0], on: [0, 0, 0], against: [0, 0, 0], totals: [0, 0, 0] });
+      const t = teams.get(id), i = r.result === 'Win' ? 0 : r.result === 'Loss' ? 1 : 2;
+      t.all[i]++;
+      t[r.type === 'Total' ? 'totals' : clean(r.play).toUpperCase() === id ? 'on' : 'against'][i]++;
+    }
+  }
+  const text = (x) => x[0] + '-' + x[1] + (x[2] ? '-' + x[2] : '');
+  const score = (t) => (t.all[0] + 5) / (t.all[0] + t.all[1] + 10);
+  return [...teams.values()].sort((a, b) => score(b) - score(a) || b.all[0] - a.all[0] || a.team.localeCompare(b.team)).map((t, i) => ({
+    key: t.team.toUpperCase(), rank: i + 1, team: t.team, record: text(t.all), win_pct: t.all[0] + t.all[1] ? (100 * t.all[0] / (t.all[0] + t.all[1])).toFixed(1) + '%' : '—', on: text(t.on), against: text(t.against), totals: text(t.totals) }));
+} });
+
+dash.calc('plays', { title: "Today's plays by gap size", description: 'Every play with a non-zero gap, with lines shown for the side being played.', inputs: ['today'], fn: (today) => {
+  const out = [];
+  const signed = (x) => (x > 0 ? '+' : '') + x;
+  for (const t of today) {
+    const v = Number(t.variance), g = Number(t.greg), b = Number(t.book);
+    if (!t.play || t.variance === '' || t.greg === '' || t.book === '' || !v || isNaN(g) || isNaN(b)) continue;
+    const pair = today.filter((o) => o.game === t.game);
+    const total = g > 100;
+    const own = String(t.play).toUpperCase() === String(t.team).toUpperCase();
+    const flip = total || own ? 1 : -1;
+    const book = b * flip, greg = g * flip, size = Math.abs(v);
+    out.push({ key: t.key, time: t.start, matchup: pair.map((o) => o.team).join(' vs '), type: total ? 'Totals' : 'Spreads', pick: t.play + ' ' + (total ? book : signed(book)), greg: total ? String(greg) : signed(greg), size, tier: size < 5 ? '0 to 4.5' : size < 10 ? '5 to 9.5' : '10+' });
+  }
+  return out.sort((a, b) => b.size - a.size || Number(a.key) - Number(b.key));
+} });
+
+dash.calc('top10', { title: 'Top 10 plays', description: "Ranked by (wins + 5) / (wins + losses + 10) for the play's bet type and gap size, then by gap size.", inputs: ['plays', 'record'], fn: (plays, record) => {
+  return plays.map((p) => {
+    const r = record.find((x) => x.group === p.tier && x.bet === p.type);
+    const w = r ? Number(r.wins) : 0, l = r ? Number(r.losses) : 0;
+    return { ...p, rec: w + '-' + l, win_pct: r ? r.win_pct : '—', raw: w + l ? w / (w + l) : null, score: (w + 5) / (w + l + 10) };
+  }).sort((a, b) => b.score - a.score || b.size - a.size).slice(0, 10).map((p, i) => ({ ...p, rank: i + 1 }));
+} });
+
+dash.calc('summary', { title: 'Counts for today', description: 'Number of games on the sheet and number of plays.', inputs: ['today', 'plays'], fn: (today, plays) => [{ games: new Set(today.map((r) => r.game)).size, plays: plays.length }] });
+
+const el = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; };
+const mark = (tag, cls, source, row, field, text) => {
+  const n = el(tag, cls, text === undefined ? String(row[field]) : text);
+  n.dataset.source = source; n.dataset.field = field; n.dataset.where = 'key=' + encodeURIComponent(row.key);
+  return n;
+};
+function state(box, s, empty) {
+  const msg = s.status === 'loading' ? 'Loading…' : s.status === 'error' || s.status === 'missing' ? "Couldn't load this from the sheet." : s.status !== 'ok' ? '—' : !s.data.length ? empty : null;
+  if (msg === null) return true;
+  box.replaceChildren(el('p', 'gh-empty', msg));
+  return false;
+}
+const minutes = (t) => { const m = /(\d+):(\d+)\s*([AP])M/i.exec(t || ''); return m ? ((Number(m[1]) % 12) + (m[3].toUpperCase() === 'P' ? 12 : 0)) * 60 + Number(m[2]) : null; };
+let hideStarted = false;
+// True once the game's Eastern start time has passed. Games with no listed time stay visible.
+const started = (date, time) => {
+  const d = /(\d+)\/(\d+)\/(\d+)/.exec(date || ''), m = minutes(time);
+  if (!d || m === null) return false;
+  const p = {};
+  for (const x of new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date())) p[x.type] = Number(x.value);
+  const game = (2000 + (Number(d[3]) % 100)) * 10000 + Number(d[1]) * 100 + Number(d[2]);
+  const today = p.year * 10000 + p.month * 100 + p.day;
+  return game < today || (game === today && m <= p.hour * 60 + p.minute);
+};
+const opened = new Set();
+for (const box of document.querySelectorAll('#hide-started')) {
+  hideStarted = box.checked;
+  box.addEventListener('change', () => { hideStarted = box.checked; dash.draw('sched'); });
+}
+setInterval(() => { if (hideStarted) dash.draw('sched'); }, 60000);
+
+dash.draw('sched', (box) => {
+  const s = dash.data('today'), p = dash.data('plays');
+  if (!state(box, s, 'No games on the sheet.')) return;
+  const games = [...new Set(s.data.map((r) => r.game))].map((g) => s.data.filter((r) => r.game === g))
+    .filter((g) => !hideStarted || !started(g[0].date, g[0].start));
+  if (!state(box, { status: 'ok', data: games }, 'All of these games have started.')) return;
+  box.replaceChildren(...games.map((g) => {
+    const first = g[0], id = first.date + '|' + g.map((r) => r.team).join('|');
+    const plays = p.status === 'ok' ? p.data.filter((x) => g.some((r) => r.key === x.key)) : [];
+    const card = el('details', 'gh-card');
+    card.open = opened.has(id);
+    card.addEventListener('toggle', () => { if (card.open) opened.add(id); else opened.delete(id); });
+    const title = el('div', 'gh-title');
+    g.forEach((r, i) => { if (i) title.append(el('br', '')); title.append(mark('span', '', 'today', r, 'team')); });
+    const count = plays.length === 1 ? '1 play' : plays.length + ' plays';
+    const sum = el('summary', 'gh-row', first.start ? mark('span', 'gh-pill', 'today', first, 'start') : el('span', 'gh-pill', 'TBD'), el('div', 'gh-text', title, el('div', 'gh-sub', count)));
+    if (plays.length) sum.append(el('span', 'gh-chip', 'Gap ' + Math.max(...plays.map((x) => x.size))));
+    const detail = el('div', 'gh-detail', el('i', '', 'Team'), el('i', '', 'Greg'), el('i', '', 'Book'), el('i', '', 'Var'));
+    const num = (r, f) => r[f] === '' ? el('span', '', '—') : mark('span', '', 'today', r, f);
+    for (const r of g) detail.append(mark('span', 'team', 'today', r, 'team'), num(r, 'greg'), num(r, 'book'), num(r, 'variance'));
+    if (plays.length) detail.append(el('div', 'gh-plays', ...plays.map((x) => mark('span', 'gh-chip solid', 'plays', x, 'pick'))));
+    const res = dash.data('results');
+    if (res.status === 'ok') {
+      const day = (d) => { const p = String(d).split('/').map(Number); return p[0] + '/' + p[1] + '/' + (p[2] % 100); };
+      const same = (a, b) => String(a).trim().toUpperCase() === String(b || '').trim().toUpperCase();
+      const logged = res.data.filter((x) => day(x.date) === day(first.date) && same(x.team1, first.team) && same(x.team2, g[1] && g[1].team));
+      const box = el('div', 'gh-results', el('i', '', 'Result'));
+      if (!logged.length) box.append(el('div', 'gh-sub', 'No tracked plays for this game yet.'));
+      for (const x of logged) box.append(el('div', 'gh-result', mark('span', '', 'results', x, 'pick'), mark('b', 'gh-badge ' + x.result.toLowerCase(), 'results', x, 'letter')));
+      detail.append(box);
+    }
+    card.append(sum, detail);
+    return card;
+  }));
+});
+
+let all = false;
+let picked = '';
+const WINDOWS = [['w:0-899', 'Early (before 3:00 PM)'], ['w:900-1139', 'Afternoon (3:00 PM to 6:59 PM)'], ['w:1140-1439', 'Night (7:00 PM or later)']];
+const inPick = (time, value) => {
+  if (!value) return true;
+  const m = minutes(time), [lo, hi] = value.slice(2).split('-').map(Number);
+  return m !== null && m >= lo && m <= (hi === undefined ? lo : hi);
+};
+// The two time filters share one choice, so picking in one sets the other back to its "all" option.
+for (const name of ['window', 'exact']) {
+  dash.draw(name, (sel) => {
+    const s = dash.data('plays');
+    const rows = s.status === 'ok' ? s.data.filter((r) => minutes(r.time) !== null) : [];
+    const option = (label, value) => { const n = rows.filter((r) => inPick(r.time, value)).length; return new Option(label + ' · ' + n + (n === 1 ? ' play' : ' plays'), value); };
+    const choices = name === 'window'
+      ? WINDOWS.filter(([v]) => rows.some((r) => inPick(r.time, v))).map(([v, label]) => option(label, v))
+      : [...new Set(rows.map((r) => minutes(r.time)))].sort((a, b) => a - b).map((m) => option(rows.find((r) => minutes(r.time) === m).time, 't:' + m));
+    sel.replaceChildren(new Option(name === 'window' ? 'All day' : 'Any start time', ''), ...choices);
+    sel.value = picked.startsWith(name === 'window' ? 'w:' : 't:') ? picked : '';
+    if (sel.selectedIndex < 0) sel.value = '';
+    sel.onchange = () => { picked = sel.value; dash.draw(name === 'window' ? 'exact' : 'window'); dash.draw('vars'); };
+  });
+}
+dash.draw('vars', (box) => {
+  const s = dash.data('plays');
+  if (!state(box, s, 'No plays yet. Book lines may not be filled in.')) return;
+  const rows = s.data.filter((r) => inPick(r.time, picked));
+  if (!state(box, { status: 'ok', data: rows }, 'No plays at that time.')) return;
+  box.replaceChildren(...(all ? rows : rows.slice(0, 15)).map((r, i) => el('article', 'gh-card', el('div', 'gh-row',
+    el('span', 'gh-pill rank', (i + 1) + '.'),
+    el('div', 'gh-text', mark('div', 'gh-title', 'plays', r, 'pick'), el('div', 'gh-sub', mark('span', '', 'plays', r, 'matchup')), el('div', 'gh-sub', mark('span', '', 'plays', r, 'time'), ' · Greg ', mark('span', '', 'plays', r, 'greg'))),
+    el('span', 'gh-chip', 'Gap ', mark('span', '', 'plays', r, 'size'))))));
+});
+for (const b of document.querySelectorAll('#more')) b.addEventListener('click', () => { all = !all; dash.draw('vars'); });
+
+dash.draw('top', (box) => {
+  const s = dash.data('top10');
+  const ok = state(box, s, 'No plays yet. Book lines may not be filled in.');
+  for (const n of document.querySelectorAll('#below')) n.hidden = !(ok && s.data.some((r) => r.raw === null || r.raw < 0.524));
+  if (!ok) return;
+  box.replaceChildren(...s.data.map((r) => el('article', 'gh-card', el('div', 'gh-row',
+    mark('span', 'gh-pill rank', 'top10', r, 'rank'),
+    el('div', 'gh-text', mark('div', 'gh-title', 'top10', r, 'pick'), el('div', 'gh-sub', mark('span', '', 'top10', r, 'matchup')), el('div', 'gh-sub', mark('span', '', 'top10', r, 'time'), ' · Gap ', mark('span', '', 'top10', r, 'size'), ' · Greg ', mark('span', '', 'top10', r, 'greg'))),
+    el('span', 'gh-chip', mark('div', '', 'top10', r, 'rec'), mark('div', 'gh-sub', 'top10', r, 'win_pct'))))));
+});
+
+let period = 'all';
+const PERIOD_DRAWS = ['p-record', 'p-pct', 'p-pending', 'rec-all', 'rec-low', 'rec-mid', 'rec-high'];
+const EMPTY = { yesterday: 'No tracked plays yesterday.', week: 'No tracked plays in the 7 days before today.', all: 'No tracked plays yet.' };
+for (const [name, group] of [['rec-all', 'Overall'], ['rec-low', '0 to 4.5'], ['rec-mid', '5 to 9.5'], ['rec-high', '10+']]) {
+  dash.draw(name, (box) => {
+    const s = dash.data('periods');
+    if (!state(box, s, EMPTY[period])) return;
+    const rows = s.data.filter((r) => r.period === period && r.group === group && r.plays);
+    if (!state(box, { status: 'ok', data: rows }, name === 'rec-all' ? EMPTY[period] : 'No plays in this group.')) return;
+    box.replaceChildren(...rows.map((r) => el('div', 'gh-row',
+      el('div', 'gh-text', el('div', 'gh-title', r.bet), el('div', 'gh-sub', mark('span', '', 'periods', r, 'pushes'), ' pushes · ', mark('span', '', 'periods', r, 'pending'), ' pending')),
+      mark('b', 'gh-title', 'periods', r, 'record'),
+      mark('span', 'gh-chip', 'periods', r, 'win_pct'))));
+  });
+}
+for (const [name, field] of [['p-record', 'record'], ['p-pct', 'win_pct'], ['p-pending', 'pending']]) {
+  dash.draw(name, (n) => {
+    const s = dash.data('periods'), key = period + ' Overall All plays';
+    const r = s.status === 'ok' ? s.data.find((x) => x.key === key) : null;
+    n.textContent = r ? r[field] : '—'; n.dataset.field = field; n.dataset.where = 'key=' + encodeURIComponent(key);
+  });
+}
+const periodButtons = [...document.querySelectorAll('[data-period]')];
+for (const b of periodButtons) b.addEventListener('click', () => {
+  period = b.dataset.period;
+  for (const o of periodButtons) o.setAttribute('aria-pressed', String(o === b));
+  for (const name of PERIOD_DRAWS) dash.draw(name);
+});
+dash.draw('days', (box) => {
+  const s = dash.data('days');
+  if (!state(box, s, 'No tracked days yet.')) return;
+  box.replaceChildren(...s.data.map((r) => el('article', 'gh-card', el('div', 'gh-row',
+    el('div', 'gh-text', mark('div', 'gh-title', 'days', r, 'date'), el('div', 'gh-sub', 'Spreads ', mark('span', '', 'days', r, 'spreads'), ' · Totals ', mark('span', '', 'days', r, 'totals')), el('div', 'gh-sub', mark('span', '', 'days', r, 'pending'), ' pending')),
+    mark('b', 'gh-title', 'days', r, 'record'),
+    mark('span', 'gh-chip', 'days', r, 'win_pct')))));
+});
+
+const views = [...document.querySelectorAll('[data-view]')];
+for (const b of views) b.addEventListener('click', () => {
+  for (const o of views) o.setAttribute('aria-pressed', String(o === b));
+  for (const v of document.querySelectorAll('.gh-view')) v.hidden = v.id !== b.dataset.view;
+});
+let shown = 10, query = '';
+const counts = [...document.querySelectorAll('[data-count]')];
+for (const b of counts) b.addEventListener('click', () => {
+  shown = Number(b.dataset.count);
+  for (const o of counts) o.setAttribute('aria-pressed', String(o === b));
+  dash.draw('teams');
+});
+for (const i of document.querySelectorAll('#team-search')) { query = i.value.trim().toUpperCase(); i.addEventListener('input', () => { query = i.value.trim().toUpperCase(); dash.draw('teams'); }); }
+dash.draw('teams', (box) => {
+  const s = dash.data('teams');
+  if (!state(box, s, 'No graded plays yet.')) return;
+  // A search looks through every team, whatever the Top 10 or Top 20 button says.
+  const rows = query ? s.data.filter((r) => r.key.includes(query)) : shown ? s.data.slice(0, shown) : s.data;
+  if (!state(box, { status: 'ok', data: rows }, 'No team matches that search.')) return;
+  box.replaceChildren(...rows.map((r) => el('article', 'gh-card', el('div', 'gh-row',
+    mark('span', 'gh-pill rank', 'teams', r, 'rank'),
+    el('div', 'gh-text', mark('div', 'gh-title', 'teams', r, 'team'), el('div', 'gh-sub', 'On ', mark('span', '', 'teams', r, 'on'), ' · Against ', mark('span', '', 'teams', r, 'against')), el('div', 'gh-sub', 'Totals ', mark('span', '', 'teams', r, 'totals'))),
+    el('span', 'gh-chip', mark('div', '', 'teams', r, 'record'), mark('div', 'gh-sub', 'teams', r, 'win_pct'))))));
+});
+
+let light = false;
+try { light = localStorage.getItem('gh-theme') === 'light'; } catch (e) {}
+const paint = () => {
+  for (const n of document.querySelectorAll('.gh')) n.classList.toggle('light', light);
+  for (const b of document.querySelectorAll('#theme')) b.setAttribute('aria-pressed', String(light));
+};
+for (const b of document.querySelectorAll('#theme')) b.addEventListener('click', () => {
+  light = !light; paint();
+  try { localStorage.setItem('gh-theme', light ? 'light' : 'dark'); } catch (e) {}
+});
+paint();
+
+const weekday = (date) => {
+  const d = /(\d+)\/(\d+)\/(\d+)/.exec(date || '');
+  if (!d) return null;
+  const day = new Date(2000 + (Number(d[3]) % 100), Number(d[1]) - 1, Number(d[2]));
+  return { long: day.toLocaleDateString('en-US', { weekday: 'long' }), short: d[1] + '/' + d[2], today: day.toDateString() === new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })).toDateString() };
+};
+const first = (id) => { const s = dash.data(id); return s.status === 'ok' ? s.data[0] : null; };
+dash.draw('day', (n) => { const r = first('today'), w = r && weekday(r.date); n.textContent = w ? w.long + ', ' + w.short : '—'; });
+dash.draw('label', (n) => { const r = first('today'), w = r && weekday(r.date); n.textContent = w ? (w.today ? 'Today · ' : '') + w.long + ' ' + w.short : '—'; });
+for (const [name, field] of [['n-games', 'games'], ['n-plays', 'plays']]) {
+  dash.draw(name, (n) => { const r = first('summary'); n.textContent = r ? r[field] : '—'; n.dataset.field = field; n.dataset.row = '0'; });
+}
+dash.draw('n-rec', (n) => {
+  const s = dash.data('record'), r = s.status === 'ok' ? s.data.find((x) => x.key === 'Overall All plays') : null;
+  n.textContent = r ? r.record : '—'; n.dataset.field = 'record'; n.dataset.where = 'key=' + encodeURIComponent('Overall All plays');
+});
+
+dash.onData(() => {
+  const t = dash.data('today'), i = dash.data('inputs');
+  let stale = false;
+  if (t.status === 'ok' && i.status === 'ok' && t.data.length) {
+    const names = new Set(i.data.map((r) => r.team.trim()));
+    stale = t.data.filter((r) => names.has(r.team.trim())).length < t.data.length * 0.8;
+  }
+  for (const n of document.querySelectorAll('#stale')) n.hidden = !stale;
+});
+
+const tabs = [...document.querySelectorAll('.gh-tab')];
+function show(id) {
+  if (!tabs.some((b) => b.dataset.tab === id)) return;
+  for (const b of tabs) b.setAttribute('aria-selected', String(b.dataset.tab === id));
+  for (const s of document.querySelectorAll('.gh-sec')) s.hidden = s.id !== id;
+}
+for (const b of tabs) b.addEventListener('click', () => { show(b.dataset.tab); dash.setLink(b.dataset.tab); });
+show(location.hash.slice(1));
+for (const b of document.querySelectorAll('#refresh')) b.addEventListener('click', () => { for (const id of ['today', 'record', 'inputs', 'results']) dash.refresh(id); });
+for (const b of tabs) b.addEventListener('click', () => b.scrollIntoView({ block: 'nearest' }));
+
+startApp();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
