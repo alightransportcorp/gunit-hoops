@@ -94,26 +94,83 @@ details[open]>summary.gh-row::after{transform:rotate(90deg)}
 .gh-badge{min-width:36px;text-align:center;border-radius:99px;padding:6px 11px;font-size:13px;background:var(--panel2);color:var(--grey)}
 .gh-badge.win{background:#1f9d5c;color:#fff}
 .gh-badge.loss{background:#d64545;color:#fff}
+.gh-top{background:var(--bg)}
+.gh-hello h1{color:var(--white)}
+.gh-hello p{color:var(--grey)}
+.gh-round{background:var(--panel2);color:var(--white)}
+.gh.light .gh-round{box-shadow:0 2px 8px rgba(20,46,99,.08)}
+.gh-chips{display:flex;flex-wrap:wrap;gap:8px}
+.gh-chips button{background:var(--panel);color:var(--grey);border:0;border-radius:99px;font:inherit;font-size:13px;font-weight:700;min-height:42px;padding:0 17px;cursor:pointer}
+.gh-chips button[aria-pressed="true"]{background:var(--baby);color:var(--navy)}
+.gh-game>summary{display:block;padding:14px;cursor:pointer;list-style:none;border-radius:20px}
+.gh-game>summary::-webkit-details-marker{display:none}
+.gh-gamehead{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;color:var(--baby);margin-bottom:10px}
+.gh-gamehead span:last-child{color:var(--grey);font-weight:600}
+.gh-board{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px;gap:8px;align-items:center;font-variant-numeric:tabular-nums}
+.gh-board>i{font-style:normal;text-align:center;color:var(--grey);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.gh-team{font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.gh-cell{background:var(--panel2);border-radius:12px;padding:7px 4px;text-align:center}
+.gh-cell b{display:block;font-size:14.5px}
+.gh-cell small{font-size:10.5px;color:var(--grey)}
+.gh-cell.pick{background:var(--baby);color:var(--navy)}
+.gh-cell.pick small{color:inherit;opacity:.8}
+.gh-game .gh-results{margin:0 14px;padding:12px 0 14px}
+.gh-hero{background:linear-gradient(150deg,#cfe8fc,#8cc4f0);color:#0a1226;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.gh-hero .kicker{color:#1d4f91;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.gh-big{font-size:38px;font-weight:900;letter-spacing:-.02em;line-height:1.1;overflow-wrap:anywhere}
+.gh-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 6px;font-variant-numeric:tabular-nums}
+.gh-three div{background:#0a1226;color:#fff;border-radius:14px;padding:10px 4px;text-align:center}
+.gh-three b{display:block;font-size:21px}
+.gh-three span{font-size:11px;color:#a9d6f7}
+.gh-num{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--baby);color:var(--baby);display:flex;align-items:center;justify-content:center;font-weight:800}
+.gh-gap{flex:none;text-align:center}
+.gh-gap b{display:block;font-size:21px;color:var(--baby)}
+.gh-gap span{color:var(--grey);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.gh-ringcard{display:flex;align-items:center;gap:20px;padding:18px}
+.gh-ring{flex:none;width:128px;height:128px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.gh-ring>div{width:100px;height:100px;border-radius:50%;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gh-ring b{font-size:23px}
+.gh-bars{padding:16px;display:flex;flex-direction:column;gap:14px}
+.gh-barhead{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700;margin-bottom:7px}
+.gh-barhead em{font-style:normal;color:var(--baby);margin-left:8px}
+.gh-track{height:10px;border-radius:99px;background:var(--line);position:relative}
+.gh-track i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--baby)}
+.gh-track u{position:absolute;left:52.4%;top:-3px;bottom:-3px;width:2px;background:var(--white)}
+.gh-barhead+.gh-track+.gh-sub{margin-top:6px}
+.gh-nav{background:none;border:0;padding:0 14px calc(12px + env(safe-area-inset-bottom,0px))}
+.gh-nav .gh-col{max-width:480px;background:var(--nav);border:1px solid var(--line);border-radius:34px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.gh-tab{border-radius:28px;min-height:54px;line-height:1.15}
+.gh-tab svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gh-results>i{font-style:normal;color:var(--grey);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.gh-gamehead>span:last-child::after{content:' \25BE'}
+details[open] .gh-gamehead>span:last-child::after{content:' \25B4'}
 .gh [hidden]{display:none!important}
-@media print{.gh-sec[hidden],.gh-view[hidden]{display:flex!important}.gh-nav,.gh-controls,.gh-btn,.gh-round{display:none}}
+@media print{.gh-sec[hidden],.gh-view[hidden]{display:flex!important}.gh-nav,.gh-controls,.gh-chips,.gh-btn,.gh-round{display:none}}
 
 html,body{margin:0;padding:0;background:#0a1226}
 :root:has(.gh.light),:root:has(.gh.light) body{background:#f1f5fc}
 .gh{min-height:100vh;min-height:100dvh}
 .gh-top{padding-top:calc(18px + env(safe-area-inset-top,0px))}
+.gh.light::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#142e63;z-index:15}
 .gh-nav{position:fixed;left:0;right:0}
 .gh-main{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 .dash-select{cursor:pointer}
 #updated{text-align:center;margin-top:14px}
 @keyframes gh-spin{to{transform:rotate(360deg)}}
 .gh-round.spin{animation:gh-spin .8s linear infinite}
+
+html,body{overscroll-behavior-y:contain}
+.gh-pull{position:fixed;z-index:20;left:50%;top:calc(env(safe-area-inset-top,0px) - 44px);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--panel2);color:var(--baby);font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.3);transform:translate(-50%,0);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s}
+.gh-pull.drag{transition:none}
+.gh-pull.ready{background:var(--baby);color:var(--navy)}
+.gh-pull.spin{opacity:1;animation:gh-pull-spin .8s linear infinite}
+@keyframes gh-pull-spin{from{transform:translate(-50%,70px) rotate(0)}to{transform:translate(-50%,70px) rotate(360deg)}}
 </style>
 </head>
 <body>
 <div id="dash-root">
 <div class="gh">
   <header class="gh-top"><div class="gh-col">
-    <div class="gh-logo" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#a9d6f7" stroke-width="2.4"><circle cx="18" cy="18" r="14"/><path d="M4 18h28M18 4v28M8 8c6 5 6 15 0 20M28 8c-6 5-6 15 0 20"/></svg></div>
     <div class="gh-hello"><h1>GUnit Hoops</h1><p data-draw="day" data-source="today">—</p></div>
     <button type="button" class="gh-round" id="theme" aria-label="Switch between dark and light mode" aria-pressed="false"><span class="i-sun" aria-hidden="true">&#9728;&#65038;</span><span class="i-moon" aria-hidden="true">&#9790;&#65038;</span></button>
     <button type="button" class="gh-round" id="refresh" aria-label="Refresh">&#8635;</button>
@@ -123,15 +180,13 @@ html,body{margin:0;padding:0;background:#0a1226}
     <p class="gh-warn" id="stale" hidden>Today's book lines haven't been filled in yet, so lines and plays may be wrong. They normally fill around 7:45 AM ET.</p>
 
     <section class="gh-sec" id="schedule">
-      <div class="gh-stats">
-        <div class="gh-stat"><b data-draw="n-games" data-source="summary">—</b><span>Games</span></div>
-        <div class="gh-stat"><b data-draw="n-plays" data-source="summary">—</b><span>Plays</span></div>
-        <div class="gh-stat"><b data-draw="n-rec" data-source="record">—</b><span>Record</span></div>
+      <div class="gh-chips" role="group" aria-label="Which games">
+        <button type="button" data-filter="all" aria-pressed="true">All games</button>
+        <button type="button" data-filter="upcoming" aria-pressed="false">Upcoming</button>
       </div>
-      <div class="gh-controls"><label class="gh-switch">Hide games that have already started<input type="checkbox" id="hide-started"></label></div>
       <h2 class="gh-label" data-draw="label">—</h2>
-      <div class="gh-list" data-draw="sched" data-source="today plays results"></div>
-      <p class="gh-note">Tap a game for lines and plays. Times are Eastern. * marks a neutral court.</p>
+      <div class="gh-list" data-draw="sched" data-source="board results"></div>
+      <p class="gh-note">Lit boxes are Greg's plays. Tap a game for results. Upcoming hides games past their start time. Times are Eastern. * marks a neutral court.</p>
     </section>
 
     <section class="gh-sec" id="variances" hidden>
@@ -158,24 +213,15 @@ html,body{margin:0;padding:0;background:#0a1226}
         <button type="button" data-view="r-teams" aria-pressed="false">Teams</button>
       </div>
       <div class="gh-view" id="r-results">
-      <div class="gh-seg" role="group" aria-label="Time period">
+      <div class="gh-chips" role="group" aria-label="Time period">
         <button type="button" data-period="yesterday" aria-pressed="false">Yesterday</button>
         <button type="button" data-period="week" aria-pressed="false">Last 7 days</button>
         <button type="button" data-period="all" aria-pressed="true">All time</button>
       </div>
-      <div class="gh-stats">
-        <div class="gh-stat"><b data-draw="p-record" data-source="periods">—</b><span>Record</span></div>
-        <div class="gh-stat"><b data-draw="p-pct" data-source="periods">—</b><span>Win %</span></div>
-        <div class="gh-stat"><b data-draw="p-pending" data-source="periods">—</b><span>Pending</span></div>
-      </div>
-      <h2 class="gh-label">Overall</h2>
-      <div class="gh-card" data-draw="rec-all" data-source="periods"></div>
-      <h2 class="gh-label">Gap of 0.5 to 4.5</h2>
-      <div class="gh-card" data-draw="rec-low" data-source="periods"></div>
-      <h2 class="gh-label">Gap of 5 to 9.5</h2>
-      <div class="gh-card" data-draw="rec-mid" data-source="periods"></div>
-      <h2 class="gh-label">Gap of 10 or more</h2>
-      <div class="gh-card" data-draw="rec-high" data-source="periods"></div>
+      <div class="gh-card gh-ringcard" data-draw="p-hero" data-source="periods"></div>
+      <div class="gh-card gh-bars" data-draw="rec-all" data-source="periods"></div>
+      <div class="gh-card gh-bars" data-draw="rec-tiers" data-source="periods"></div>
+      <p class="gh-note">The line on each bar marks 52.4%, the usual break-even at -110 odds.</p>
       <h2 class="gh-label">Day by day</h2>
       <div class="gh-list" data-draw="days" data-source="days"></div>
       <p class="gh-note">Tracking began 11/27. Last 7 days covers the 7 days before today. Final scores are graded overnight. Win % leaves out pushes.</p>
@@ -195,10 +241,10 @@ html,body{margin:0;padding:0;background:#0a1226}
   </div></main>
 
   <nav class="gh-nav" role="tablist"><div class="gh-col">
-    <button type="button" class="gh-tab" role="tab" data-tab="schedule" aria-selected="true"><em aria-hidden="true">&#127936;</em>Today's Games</button>
-    <button type="button" class="gh-tab" role="tab" data-tab="variances" aria-selected="false"><em aria-hidden="true">&#128202;</em>Variances</button>
-    <button type="button" class="gh-tab" role="tab" data-tab="top" aria-selected="false"><em aria-hidden="true">&#11088;</em>Top 10</button>
-    <button type="button" class="gh-tab" role="tab" data-tab="records" aria-selected="false"><em aria-hidden="true">&#128200;</em>Records</button>
+    <button type="button" class="gh-tab" role="tab" data-tab="schedule" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M6 6c4 3 4 9 0 12M18 6c-4 3-4 9 0 12"/></svg>Today's Games</button>
+    <button type="button" class="gh-tab" role="tab" data-tab="variances" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>Variances</button>
+    <button type="button" class="gh-tab" role="tab" data-tab="top" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8z"/></svg>Top 10</button>
+    <button type="button" class="gh-tab" role="tab" data-tab="records" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M5 15l5-5 4 3 6-7"/></svg>Records</button>
   </div></nav>
 </div>
 </div>
@@ -318,7 +364,7 @@ dash.calc('periods', { title: 'Records by period', description: "Wins, losses, p
       const set = rows.filter((r) => (group === 'Overall' || r.tier === group) && (bet === 'All plays' || (bet === 'Spreads') === (r.type === 'Spread')));
       const n = (result) => set.filter((r) => r.result === result).length;
       const wins = n('Win'), losses = n('Loss');
-      out.push({ key: period + ' ' + group + ' ' + bet, period, group, bet, wins, losses, pushes: n('Push'), pending: n('Pending'), plays: set.length, record: wins + '-' + losses, win_pct: wins + losses ? (100 * wins / (wins + losses)).toFixed(1) + '%' : '—' });
+      out.push({ key: period + ' ' + group + ' ' + bet, period, group, bet, wins, losses, pushes: n('Push'), pending: n('Pending'), plays: set.length, record: wins + '-' + losses, graded: wins + losses + n('Push'), win_pct: wins + losses ? (100 * wins / (wins + losses)).toFixed(1) + '%' : '—' });
     }
   }
   return out;
@@ -364,7 +410,7 @@ dash.calc('plays', { title: "Today's plays by gap size", description: 'Every pla
     const own = String(t.play).toUpperCase() === String(t.team).toUpperCase();
     const flip = total || own ? 1 : -1;
     const book = b * flip, greg = g * flip, size = Math.abs(v);
-    out.push({ key: t.key, time: t.start, matchup: pair.map((o) => o.team).join(' vs '), type: total ? 'Totals' : 'Spreads', pick: t.play + ' ' + (total ? book : signed(book)), greg: total ? String(greg) : signed(greg), size, tier: size < 5 ? '0 to 4.5' : size < 10 ? '5 to 9.5' : '10+' });
+    out.push({ key: t.key, time: t.start, matchup: pair.map((o) => o.team).join(' vs '), type: total ? 'Totals' : 'Spreads', pick: t.play + ' ' + (total ? book : signed(book)), line: total ? String(book) : signed(book), greg: total ? String(greg) : signed(greg), size, tier: size < 5 ? '0 to 4.5' : size < 10 ? '5 to 9.5' : '10+' });
   }
   return out.sort((a, b) => b.size - a.size || Number(a.key) - Number(b.key));
 } });
@@ -375,6 +421,31 @@ dash.calc('top10', { title: 'Top 10 plays', description: "Ranked by (wins + 5) /
     const w = r ? Number(r.wins) : 0, l = r ? Number(r.losses) : 0;
     return { ...p, rec: w + '-' + l, win_pct: r ? r.win_pct : '—', raw: w + l ? w / (w + l) : null, score: (w + 5) / (w + l + 10) };
   }).sort((a, b) => b.score - a.score || b.size - a.size).slice(0, 10).map((p, i) => ({ ...p, rank: i + 1 }));
+} });
+
+dash.calc('board', { title: "Today's board", description: "One row per game. Spread boxes show each team's side of the spread and the total boxes show over and under. A box is a play when Greg's number differs from the book's.", inputs: ['today'], fn: (today) => {
+  const num = (x) => (x === '' || x === undefined || isNaN(Number(x)) ? null : Number(x));
+  const signed = (x) => (x === null ? '—' : (x > 0 ? '+' : '') + x);
+  return [...new Set(today.map((r) => r.game))].map((game) => {
+    const pair = today.filter((r) => r.game === game);
+    const total = pair.find((r) => num(r.greg) > 100), spread = pair.find((r) => r !== total);
+    const row = { key: String(game), time: pair[0].start || 'TBD', start: pair[0].start, date: pair[0].date, t1: pair[0].team, t2: pair[1] ? pair[1].team : '' };
+    for (const [i, r] of [[1, pair[0]], [2, pair[1]]]) {
+      const flip = r && spread && r.key === spread.key ? 1 : -1;
+      const book = spread ? num(spread.book) : null, greg = spread ? num(spread.greg) : null;
+      row['s' + i] = signed(book === null ? null : book * flip);
+      row['g' + i] = signed(greg === null ? null : greg * flip);
+      row['p' + i] = !!(r && spread && spread.play && num(spread.variance) && spread.play.toUpperCase() === r.team.toUpperCase());
+    }
+    const book = total ? num(total.book) : null;
+    row.over = book === null ? '—' : 'O ' + book;
+    row.under = book === null ? '—' : 'U ' + book;
+    row.gtot = total && total.greg !== '' ? String(total.greg) : '—';
+    row.po = !!(total && num(total.variance) && total.play === 'OVER');
+    row.pu = !!(total && num(total.variance) && total.play === 'UNDER');
+    row.gap = Math.max(0, ...pair.map((r) => Math.abs(num(r.variance) || 0)));
+    return row;
+  });
 } });
 
 dash.calc('summary', { title: 'Counts for today', description: 'Number of games on the sheet and number of plays.', inputs: ['today', 'plays'], fn: (today, plays) => [{ games: new Set(today.map((r) => r.game)).size, plays: plays.length }] });
@@ -404,44 +475,40 @@ const started = (date, time) => {
   return game < today || (game === today && m <= p.hour * 60 + p.minute);
 };
 const opened = new Set();
-for (const box of document.querySelectorAll('#hide-started')) {
-  hideStarted = box.checked;
-  box.addEventListener('change', () => { hideStarted = box.checked; dash.draw('sched'); });
-}
+const filters = [...document.querySelectorAll('[data-filter]')];
+for (const b of filters) b.addEventListener('click', () => {
+  hideStarted = b.dataset.filter === 'upcoming';
+  for (const o of filters) o.setAttribute('aria-pressed', String(o === b));
+  dash.draw('sched');
+});
 setInterval(() => { if (hideStarted) dash.draw('sched'); }, 60000);
 
 dash.draw('sched', (box) => {
-  const s = dash.data('today'), p = dash.data('plays');
+  const s = dash.data('board');
   if (!state(box, s, 'No games on the sheet.')) return;
-  const games = [...new Set(s.data.map((r) => r.game))].map((g) => s.data.filter((r) => r.game === g))
-    .filter((g) => !hideStarted || !started(g[0].date, g[0].start));
+  const games = s.data.filter((g) => !hideStarted || !started(g.date, g.start));
   if (!state(box, { status: 'ok', data: games }, 'All of these games have started.')) return;
   box.replaceChildren(...games.map((g) => {
-    const first = g[0], id = first.date + '|' + g.map((r) => r.team).join('|');
-    const plays = p.status === 'ok' ? p.data.filter((x) => g.some((r) => r.key === x.key)) : [];
-    const card = el('details', 'gh-card');
+    const id = g.date + '|' + g.t1 + '|' + g.t2;
+    const card = el('details', 'gh-card gh-game');
     card.open = opened.has(id);
     card.addEventListener('toggle', () => { if (card.open) opened.add(id); else opened.delete(id); });
-    const title = el('div', 'gh-title');
-    g.forEach((r, i) => { if (i) title.append(el('br', '')); title.append(mark('span', '', 'today', r, 'team')); });
-    const count = plays.length === 1 ? '1 play' : plays.length + ' plays';
-    const sum = el('summary', 'gh-row', first.start ? mark('span', 'gh-pill', 'today', first, 'start') : el('span', 'gh-pill', 'TBD'), el('div', 'gh-text', title, el('div', 'gh-sub', count)));
-    if (plays.length) sum.append(el('span', 'gh-chip', 'Gap ' + Math.max(...plays.map((x) => x.size))));
-    const detail = el('div', 'gh-detail', el('i', '', 'Team'), el('i', '', 'Greg'), el('i', '', 'Book'), el('i', '', 'Var'));
-    const num = (r, f) => r[f] === '' ? el('span', '', '—') : mark('span', '', 'today', r, f);
-    for (const r of g) detail.append(mark('span', 'team', 'today', r, 'team'), num(r, 'greg'), num(r, 'book'), num(r, 'variance'));
-    if (plays.length) detail.append(el('div', 'gh-plays', ...plays.map((x) => mark('span', 'gh-chip solid', 'plays', x, 'pick'))));
+    const m = (tag, cls, field) => mark(tag, cls, 'board', g, field);
+    const cell = (line, greg, pick) => el('div', 'gh-cell' + (pick ? ' pick' : ''), m('b', '', line), el('small', '', 'Greg ', m('span', '', greg)));
+    const board = el('div', 'gh-board', el('i', ''), el('i', '', 'Spread'), el('i', '', 'Total'),
+      m('div', 'gh-team', 't1'), cell('s1', 'g1', g.p1), cell('over', 'gtot', g.po),
+      m('div', 'gh-team', 't2'), cell('s2', 'g2', g.p2), cell('under', 'gtot', g.pu));
+    card.append(el('summary', '', el('div', 'gh-gamehead', m('span', '', 'time'), el('span', '', 'Biggest gap ', m('span', '', 'gap'))), board));
     const res = dash.data('results');
+    const box2 = el('div', 'gh-results', el('i', '', 'Result'));
     if (res.status === 'ok') {
       const day = (d) => { const p = String(d).split('/').map(Number); return p[0] + '/' + p[1] + '/' + (p[2] % 100); };
       const same = (a, b) => String(a).trim().toUpperCase() === String(b || '').trim().toUpperCase();
-      const logged = res.data.filter((x) => day(x.date) === day(first.date) && same(x.team1, first.team) && same(x.team2, g[1] && g[1].team));
-      const box = el('div', 'gh-results', el('i', '', 'Result'));
-      if (!logged.length) box.append(el('div', 'gh-sub', 'No tracked plays for this game yet.'));
-      for (const x of logged) box.append(el('div', 'gh-result', mark('span', '', 'results', x, 'pick'), mark('b', 'gh-badge ' + x.result.toLowerCase(), 'results', x, 'letter')));
-      detail.append(box);
-    }
-    card.append(sum, detail);
+      const logged = res.data.filter((x) => day(x.date) === day(g.date) && same(x.team1, g.t1) && same(x.team2, g.t2));
+      if (!logged.length) box2.append(el('div', 'gh-sub', 'No tracked plays for this game yet.'));
+      for (const x of logged) box2.append(el('div', 'gh-result', mark('span', '', 'results', x, 'pick'), mark('b', 'gh-badge ' + x.result.toLowerCase(), 'results', x, 'letter')));
+    } else box2.append(el('div', 'gh-sub', res.status === 'loading' ? 'Loading…' : "Couldn't load results."));
+    card.append(box2);
     return card;
   }));
 });
@@ -486,34 +553,58 @@ dash.draw('top', (box) => {
   const ok = state(box, s, 'No plays yet. Book lines may not be filled in.');
   for (const n of document.querySelectorAll('#below')) n.hidden = !(ok && s.data.some((r) => r.raw === null || r.raw < 0.524));
   if (!ok) return;
-  box.replaceChildren(...s.data.map((r) => el('article', 'gh-card', el('div', 'gh-row',
-    mark('span', 'gh-pill rank', 'top10', r, 'rank'),
-    el('div', 'gh-text', mark('div', 'gh-title', 'top10', r, 'pick'), el('div', 'gh-sub', mark('span', '', 'top10', r, 'matchup')), el('div', 'gh-sub', mark('span', '', 'top10', r, 'time'), ' · Gap ', mark('span', '', 'top10', r, 'size'), ' · Greg ', mark('span', '', 'top10', r, 'greg'))),
-    el('span', 'gh-chip', mark('div', '', 'top10', r, 'rec'), mark('div', 'gh-sub', 'top10', r, 'win_pct'))))));
+  const m = (r, tag, field, cls) => mark(tag, cls || '', 'top10', r, field);
+  const small = (r) => { const [w, l] = r.rec.split('-').map(Number); return w + l < 30 ? ' · small sample' : ''; };
+  const [first, ...rest] = s.data;
+  const stat = (node, label) => el('div', '', node, el('span', '', label));
+  const hero = el('article', 'gh-hero',
+    el('div', 'kicker', '★ Top play of the day'), m(first, 'div', 'pick', 'gh-big'),
+    el('div', '', m(first, 'span', 'matchup'), ' · ', m(first, 'span', 'time')),
+    el('div', 'gh-three', stat(m(first, 'b', 'line'), 'Book'), stat(m(first, 'b', 'greg'), 'Greg'), stat(m(first, 'b', 'size'), 'Gap')),
+    el('div', '', m(first, 'span', 'type'), ', gap ', m(first, 'span', 'tier'), ': ', m(first, 'b', 'rec'), small(first)));
+  box.replaceChildren(hero, ...(rest.length ? [el('h2', 'gh-label', 'Next best')] : []), ...rest.map((r) => el('article', 'gh-card', el('div', 'gh-row',
+    m(r, 'span', 'rank', 'gh-num'),
+    el('div', 'gh-text', m(r, 'div', 'pick', 'gh-title'), el('div', 'gh-sub', m(r, 'span', 'matchup'), ' · ', m(r, 'span', 'time')), el('div', 'gh-sub', 'Greg ', m(r, 'span', 'greg'), ' · Record ', m(r, 'span', 'rec'))),
+    el('div', 'gh-gap', m(r, 'b', 'size'), el('span', '', 'gap'))))));
 });
 
 let period = 'all';
-const PERIOD_DRAWS = ['p-record', 'p-pct', 'p-pending', 'rec-all', 'rec-low', 'rec-mid', 'rec-high'];
+const PERIOD_DRAWS = ['p-hero', 'rec-all', 'rec-tiers'];
 const EMPTY = { yesterday: 'No tracked plays yesterday.', week: 'No tracked plays in the 7 days before today.', all: 'No tracked plays yet.' };
-for (const [name, group] of [['rec-all', 'Overall'], ['rec-low', '0 to 4.5'], ['rec-mid', '5 to 9.5'], ['rec-high', '10+']]) {
-  dash.draw(name, (box) => {
-    const s = dash.data('periods');
-    if (!state(box, s, EMPTY[period])) return;
-    const rows = s.data.filter((r) => r.period === period && r.group === group && r.plays);
-    if (!state(box, { status: 'ok', data: rows }, name === 'rec-all' ? EMPTY[period] : 'No plays in this group.')) return;
-    box.replaceChildren(...rows.map((r) => el('div', 'gh-row',
-      el('div', 'gh-text', el('div', 'gh-title', r.bet), el('div', 'gh-sub', mark('span', '', 'periods', r, 'pushes'), ' pushes · ', mark('span', '', 'periods', r, 'pending'), ' pending')),
-      mark('b', 'gh-title', 'periods', r, 'record'),
-      mark('span', 'gh-chip', 'periods', r, 'win_pct'))));
-  });
-}
-for (const [name, field] of [['p-record', 'record'], ['p-pct', 'win_pct'], ['p-pending', 'pending']]) {
-  dash.draw(name, (n) => {
-    const s = dash.data('periods'), key = period + ' Overall All plays';
-    const r = s.status === 'ok' ? s.data.find((x) => x.key === key) : null;
-    n.textContent = r ? r[field] : '—'; n.dataset.field = field; n.dataset.where = 'key=' + encodeURIComponent(key);
-  });
-}
+const pct = (r) => (r && r.wins + r.losses ? (100 * r.wins) / (r.wins + r.losses) : 0);
+const find = (s, group, bet) => s.data.find((r) => r.key === period + ' ' + group + ' ' + bet);
+const bar = (label, r) => {
+  const fill = el('i', ''); fill.style.width = pct(r) + '%';
+  return el('div', '', el('div', 'gh-barhead', el('span', '', label), el('span', '', mark('b', '', 'periods', r, 'record'), mark('em', '', 'periods', r, 'win_pct'))), el('div', 'gh-track', fill, el('u', '')));
+};
+dash.draw('p-hero', (box) => {
+  const s = dash.data('periods');
+  if (!state(box, s, EMPTY[period])) return;
+  const r = find(s, 'Overall', 'All plays');
+  if (!r || !r.plays) return void state(box, { status: 'ok', data: [] }, EMPTY[period]);
+  const ring = el('div', 'gh-ring', el('div', '', mark('b', '', 'periods', r, 'win_pct'), el('span', 'gh-sub', 'win rate')));
+  ring.style.background = 'conic-gradient(var(--baby) 0 ' + pct(r) + '%, var(--line) 0)';
+  box.replaceChildren(ring, el('div', 'gh-text', el('span', 'gh-label', 'Record'), mark('div', 'gh-big', 'periods', r, 'record'),
+    el('div', 'gh-sub', mark('span', '', 'periods', r, 'graded'), ' graded · ', mark('span', '', 'periods', r, 'pending'), ' pending')));
+});
+dash.draw('rec-all', (box) => {
+  const s = dash.data('periods');
+  box.hidden = false;
+  const rows = s.status === 'ok' ? ['Totals', 'Spreads'].map((b) => [b, find(s, 'Overall', b)]).filter(([, r]) => r && r.plays) : [];
+  box.hidden = !rows.length;
+  box.replaceChildren(el('div', 'gh-label', 'Bet type'), ...rows.map(([b, r]) => bar(b, r)));
+});
+dash.draw('rec-tiers', (box) => {
+  const s = dash.data('periods');
+  const tiers = [['0.5 to 4.5', '0 to 4.5'], ['5 to 9.5', '5 to 9.5'], ['10 or more', '10+']];
+  const rows = s.status === 'ok' ? tiers.map(([label, g]) => [label, g, find(s, g, 'All plays')]).filter(([, , r]) => r && r.plays) : [];
+  box.hidden = !rows.length;
+  box.replaceChildren(el('div', 'gh-label', 'Gap size'), ...rows.map(([label, g, r]) => {
+    const node = bar(label, r), sp = find(s, g, 'Spreads'), to = find(s, g, 'Totals');
+    node.append(el('div', 'gh-sub', 'Spreads ', mark('span', '', 'periods', sp, 'record'), ' · Totals ', mark('span', '', 'periods', to, 'record'), ' · ', mark('span', '', 'periods', r, 'pending'), ' pending'));
+    return node;
+  }));
+});
 const periodButtons = [...document.querySelectorAll('[data-period]')];
 for (const b of periodButtons) b.addEventListener('click', () => {
   period = b.dataset.period;
@@ -605,6 +696,38 @@ for (const b of document.querySelectorAll('#refresh')) b.addEventListener('click
 for (const b of tabs) b.addEventListener('click', () => b.scrollIntoView({ block: 'nearest' }));
 
 startApp();
+// Pull down from the top of any tab to refresh.
+(() => {
+  const app = document.querySelector('.gh');
+  const dot = document.createElement('div');
+  dot.className = 'gh-pull'; dot.setAttribute('aria-hidden', 'true'); dot.textContent = '↻';
+  app.append(dot);
+  const NEEDED = 70;
+  let startX = 0, startY = null, pulled = 0, working = false;
+  const place = (y, shown) => { dot.style.transform = 'translate(-50%,' + y + 'px) rotate(' + y * 3 + 'deg)'; dot.style.opacity = shown; };
+  const reset = () => { startY = null; pulled = 0; dot.classList.remove('drag', 'ready', 'spin'); dot.style.transform = ''; dot.style.opacity = ''; };
+  document.addEventListener('touchstart', (e) => {
+    if (working || e.touches.length !== 1 || window.scrollY > 0 || e.target.closest('select,input,.gh-nav')) { startY = null; return; }
+    startX = e.touches[0].clientX; startY = e.touches[0].clientY; pulled = 0;
+  }, { passive: true });
+  document.addEventListener('touchmove', (e) => {
+    if (startY === null || working) return;
+    const dy = e.touches[0].clientY - startY, dx = Math.abs(e.touches[0].clientX - startX);
+    if (!pulled && (dy <= 0 || dx > dy || window.scrollY > 0)) { if (Math.abs(dy) > 8 || dx > 8) startY = null; return; }
+    pulled = Math.max(0, Math.min(dy * 0.5, 110));
+    if (e.cancelable) e.preventDefault();
+    dot.classList.add('drag'); dot.classList.toggle('ready', pulled >= NEEDED);
+    place(pulled, Math.min(1, pulled / NEEDED));
+  }, { passive: false });
+  document.addEventListener('touchend', () => {
+    if (startY === null || working) return;
+    if (pulled < NEEDED) return reset();
+    working = true; startY = null;
+    dot.classList.remove('drag'); dot.style.transform = ''; dot.style.opacity = ''; dot.classList.add('spin');
+    Promise.all([dash.refresh(), new Promise((done) => setTimeout(done, 600))]).finally(() => { working = false; reset(); });
+  });
+  document.addEventListener('touchcancel', () => { if (!working) reset(); });
+})();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
