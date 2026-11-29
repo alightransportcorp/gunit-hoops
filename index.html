@@ -53,6 +53,10 @@ details[open]>summary.gh-row::after{transform:rotate(90deg)}
 .gh-detail span{text-align:right}
 .gh-detail span.team{text-align:left;font-weight:700;overflow-wrap:anywhere}
 .gh-plays{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.gh-tdetail{grid-template-columns:minmax(0,1fr) auto auto}
+.gh-tdetail span.team.sub{font-weight:600;color:var(--grey);padding-left:14px}
+.gh-tdetail .gh-strong{font-weight:800}
+.gh-chips .gh-chiplabel{align-self:center;color:var(--grey);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding-right:2px}
 .gh-controls{display:flex;flex-wrap:wrap;gap:10px}
 .gh-controls label{flex:1 1 150px;display:flex;flex-direction:column;gap:6px;background:var(--panel);border-radius:16px;padding:10px 14px;color:var(--grey);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;min-width:0}
 .gh select{width:100%;background-color:var(--panel2);color:var(--white);border:0;border-radius:10px;padding:10px;font:600 15px inherit;font-family:inherit}
@@ -184,6 +188,18 @@ html,body{overscroll-behavior-y:contain}
         <button type="button" data-filter="all" aria-pressed="true">All games</button>
         <button type="button" data-filter="upcoming" aria-pressed="false">Upcoming</button>
       </div>
+      <div class="gh-chips" role="group" aria-label="Sort games">
+        <span class="gh-chiplabel">Sort</span>
+        <button type="button" data-sort="time" aria-pressed="true">Start time</button>
+        <button type="button" data-sort="gap" aria-pressed="false">Biggest gap</button>
+      </div>
+      <div class="gh-chips" role="group" aria-label="Gap size">
+        <span class="gh-chiplabel">Gap</span>
+        <button type="button" data-mingap="0" aria-pressed="true">Any</button>
+        <button type="button" data-mingap="3" aria-pressed="false">3+</button>
+        <button type="button" data-mingap="5" aria-pressed="false">5+</button>
+        <button type="button" data-mingap="10" aria-pressed="false">10+</button>
+      </div>
       <h2 class="gh-label" data-draw="label">—</h2>
       <div class="gh-list" data-draw="sched" data-source="board results"></div>
       <p class="gh-note">Lit boxes are Greg's plays. Tap a game for results. Upcoming hides games past their start time. Times are Eastern. * marks a neutral court.</p>
@@ -234,7 +250,7 @@ html,body{overscroll-behavior-y:contain}
         </div>
         <input class="gh-search" id="team-search" type="search" placeholder="Search a team" aria-label="Search a team" autocomplete="off">
         <div class="gh-list" data-draw="teams" data-source="teams"></div>
-        <p class="gh-note">Each record counts every graded play in that team's games. "On" and "Against" are spread picks. Short records are pulled toward 50% when ranking, so one win doesn't outrank a longer run. Tracking began 11/27.</p>
+        <p class="gh-note">Tap a team for its spread and totals records. Each record counts every graded play in that team's games. "On" and "Against" are spread picks. Short records are pulled toward 50% when ranking, so one win doesn't outrank a longer run. Tracking began 11/27.</p>
       </div>
     </section>
     <p class="gh-note" id="updated">Loading…</p>
@@ -387,16 +403,25 @@ dash.calc('teams', { title: 'Records by team', description: "Every play in a gam
     for (const raw of [r.team1, r.team2]) {
       const name = clean(raw), id = name.toUpperCase();
       if (!id) continue;
-      if (!teams.has(id)) teams.set(id, { team: name, all: [0, 0, 0], on: [0, 0, 0], against: [0, 0, 0], totals: [0, 0, 0] });
+      if (!teams.has(id)) teams.set(id, { team: name, all: [0, 0, 0], on: [0, 0, 0], against: [0, 0, 0], spreads: [0, 0, 0], totals: [0, 0, 0], overs: [0, 0, 0], unders: [0, 0, 0] });
       const t = teams.get(id), i = r.result === 'Win' ? 0 : r.result === 'Loss' ? 1 : 2;
       t.all[i]++;
-      t[r.type === 'Total' ? 'totals' : clean(r.play).toUpperCase() === id ? 'on' : 'against'][i]++;
+      if (r.type === 'Total') {
+        t.totals[i]++;
+        const side = String(r.play).trim().toUpperCase();
+        if (side === 'OVER') t.overs[i]++; else if (side === 'UNDER') t.unders[i]++;
+      } else {
+        t.spreads[i]++;
+        t[clean(r.play).toUpperCase() === id ? 'on' : 'against'][i]++;
+      }
     }
   }
   const text = (x) => x[0] + '-' + x[1] + (x[2] ? '-' + x[2] : '');
+  const pct = (x) => x[0] + x[1] ? (100 * x[0] / (x[0] + x[1])).toFixed(1) + '%' : '—';
   const score = (t) => (t.all[0] + 5) / (t.all[0] + t.all[1] + 10);
   return [...teams.values()].sort((a, b) => score(b) - score(a) || b.all[0] - a.all[0] || a.team.localeCompare(b.team)).map((t, i) => ({
-    key: t.team.toUpperCase(), rank: i + 1, team: t.team, record: text(t.all), win_pct: t.all[0] + t.all[1] ? (100 * t.all[0] / (t.all[0] + t.all[1])).toFixed(1) + '%' : '—', on: text(t.on), against: text(t.against), totals: text(t.totals) }));
+    key: t.team.toUpperCase(), rank: i + 1, team: t.team, record: text(t.all), win_pct: pct(t.all), on: text(t.on), against: text(t.against), totals: text(t.totals),
+    spreads: text(t.spreads), spreads_pct: pct(t.spreads), on_pct: pct(t.on), against_pct: pct(t.against), totals_pct: pct(t.totals), overs: text(t.overs), overs_pct: pct(t.overs), unders: text(t.unders), unders_pct: pct(t.unders) }));
 } });
 
 dash.calc('plays', { title: "Today's plays by gap size", description: 'Every play with a non-zero gap, with lines shown for the side being played.', inputs: ['today'], fn: (today) => {
@@ -482,12 +507,19 @@ for (const b of filters) b.addEventListener('click', () => {
   dash.draw('sched');
 });
 setInterval(() => { if (hideStarted) dash.draw('sched'); }, 60000);
+let schedSort = 'time', minGap = 0;
+const sortChips = [...document.querySelectorAll('[data-sort]')], gapChips = [...document.querySelectorAll('[data-mingap]')];
+for (const b of sortChips) b.addEventListener('click', () => { schedSort = b.dataset.sort; for (const o of sortChips) o.setAttribute('aria-pressed', String(o === b)); dash.draw('sched'); });
+for (const b of gapChips) b.addEventListener('click', () => { minGap = Number(b.dataset.mingap); for (const o of gapChips) o.setAttribute('aria-pressed', String(o === b)); dash.draw('sched'); });
 
 dash.draw('sched', (box) => {
   const s = dash.data('board');
   if (!state(box, s, 'No games on the sheet.')) return;
-  const games = s.data.filter((g) => !hideStarted || !started(g.date, g.start));
+  let games = s.data.filter((g) => !hideStarted || !started(g.date, g.start));
   if (!state(box, { status: 'ok', data: games }, 'All of these games have started.')) return;
+  if (minGap) games = games.filter((g) => (Number(g.gap) || 0) >= minGap);
+  if (!state(box, { status: 'ok', data: games }, 'No games with a gap of ' + minGap + ' or more.')) return;
+  if (schedSort === 'gap') games = games.map((g, i) => ({ g, i })).sort((a, b) => (Number(b.g.gap) || 0) - (Number(a.g.gap) || 0) || a.i - b.i).map((x) => x.g);
   box.replaceChildren(...games.map((g) => {
     const id = g.date + '|' + g.t1 + '|' + g.t2;
     const card = el('details', 'gh-card gh-game');
@@ -626,6 +658,7 @@ for (const b of views) b.addEventListener('click', () => {
   for (const v of document.querySelectorAll('.gh-view')) v.hidden = v.id !== b.dataset.view;
 });
 let shown = 10, query = '';
+const openTeams = new Set();
 const counts = [...document.querySelectorAll('[data-count]')];
 for (const b of counts) b.addEventListener('click', () => {
   shown = Number(b.dataset.count);
@@ -639,10 +672,25 @@ dash.draw('teams', (box) => {
   // A search looks through every team, whatever the Top 10 or Top 20 button says.
   const rows = query ? s.data.filter((r) => r.key.includes(query)) : shown ? s.data.slice(0, shown) : s.data;
   if (!state(box, { status: 'ok', data: rows }, 'No team matches that search.')) return;
-  box.replaceChildren(...rows.map((r) => el('article', 'gh-card', el('div', 'gh-row',
-    mark('span', 'gh-pill rank', 'teams', r, 'rank'),
-    el('div', 'gh-text', mark('div', 'gh-title', 'teams', r, 'team'), el('div', 'gh-sub', 'On ', mark('span', '', 'teams', r, 'on'), ' · Against ', mark('span', '', 'teams', r, 'against')), el('div', 'gh-sub', 'Totals ', mark('span', '', 'teams', r, 'totals'))),
-    el('span', 'gh-chip', mark('div', '', 'teams', r, 'record'), mark('div', 'gh-sub', 'teams', r, 'win_pct'))))));
+  box.replaceChildren(...rows.map((r) => {
+    const card = el('details', 'gh-card');
+    card.open = openTeams.has(r.key);
+    card.addEventListener('toggle', () => { if (card.open) openTeams.add(r.key); else openTeams.delete(r.key); });
+    const sum = el('summary', 'gh-row',
+      mark('span', 'gh-pill rank', 'teams', r, 'rank'),
+      el('div', 'gh-text', mark('div', 'gh-title', 'teams', r, 'team'), el('div', 'gh-sub', 'Spreads ', mark('span', '', 'teams', r, 'spreads'), ' · Totals ', mark('span', '', 'teams', r, 'totals'))),
+      el('span', 'gh-chip', mark('div', '', 'teams', r, 'record'), mark('div', 'gh-sub', 'teams', r, 'win_pct')));
+    const detail = el('div', 'gh-detail gh-tdetail', el('i', '', 'Bet'), el('i', '', 'Record'), el('i', '', 'Win %'));
+    const line = (label, rec, pc, sub) => detail.append(el('span', sub ? 'team sub' : 'team', label), mark('span', sub ? '' : 'gh-strong', 'teams', r, rec), mark('span', '', 'teams', r, pc));
+    line('Spreads', 'spreads', 'spreads_pct');
+    line('On ' + r.team, 'on', 'on_pct', true);
+    line('Against ' + r.team, 'against', 'against_pct', true);
+    line('Totals', 'totals', 'totals_pct');
+    line('Overs', 'overs', 'overs_pct', true);
+    line('Unders', 'unders', 'unders_pct', true);
+    card.append(sum, detail);
+    return card;
+  }));
 });
 
 let light = false;
