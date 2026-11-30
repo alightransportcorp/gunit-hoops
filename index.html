@@ -233,6 +233,7 @@ html,body{overscroll-behavior-y:contain}
         <button type="button" data-period="yesterday" aria-pressed="false">Yesterday</button>
         <button type="button" data-period="week" aria-pressed="false">Last 7 days</button>
         <button type="button" data-period="all" aria-pressed="true">All time</button>
+        <button type="button" data-period="today" aria-pressed="false">Today</button>
       </div>
       <div class="gh-card gh-ringcard" data-draw="p-hero" data-source="periods"></div>
       <div class="gh-card gh-bars" data-draw="rec-all" data-source="periods"></div>
@@ -240,7 +241,7 @@ html,body{overscroll-behavior-y:contain}
       <p class="gh-note">The line on each bar marks 52.4%, the usual break-even at -110 odds.</p>
       <h2 class="gh-label">Day by day</h2>
       <div class="gh-list" data-draw="days" data-source="days"></div>
-      <p class="gh-note">Tracking began 11/27. Last 7 days covers the 7 days before today. Final scores are graded overnight. Win % leaves out pushes.</p>
+      <p class="gh-note">Tracking began 11/27. Today counts the games graded so far (grading runs every hour). Last 7 days covers the 7 days before today. Final scores are graded overnight. Win % leaves out pushes.</p>
       </div>
       <div class="gh-view" id="r-teams" hidden>
         <div class="gh-seg" role="group" aria-label="How many teams">
@@ -372,7 +373,7 @@ dash.calc('periods', { title: 'Records by period', description: "Wins, losses, p
   for (const x of new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date())) p[x.type] = Number(x.value);
   const today = dayNo(p.year, p.month, p.day);
   const age = (date) => { const [m, d, y] = String(date).split('/').map(Number); return today - dayNo(y, m, d); };
-  const periods = [['yesterday', (r) => age(r.date) === 1], ['week', (r) => age(r.date) >= 1 && age(r.date) <= 7], ['all', () => true]];
+  const periods = [['today', (r) => age(r.date) === 0], ['yesterday', (r) => age(r.date) === 1], ['week', (r) => age(r.date) >= 1 && age(r.date) <= 7], ['all', () => true]];
   const out = [];
   for (const [period, inPeriod] of periods) {
     const rows = results.filter(inPeriod);
@@ -602,7 +603,7 @@ dash.draw('top', (box) => {
 
 let period = 'all';
 const PERIOD_DRAWS = ['p-hero', 'rec-all', 'rec-tiers'];
-const EMPTY = { yesterday: 'No tracked plays yesterday.', week: 'No tracked plays in the 7 days before today.', all: 'No tracked plays yet.' };
+const EMPTY = { today: 'No tracked plays today yet.', yesterday: 'No tracked plays yesterday.', week: 'No tracked plays in the 7 days before today.', all: 'No tracked plays yet.' };
 const pct = (r) => (r && r.wins + r.losses ? (100 * r.wins) / (r.wins + r.losses) : 0);
 const find = (s, group, bet) => s.data.find((r) => r.key === period + ' ' + group + ' ' + bet);
 const bar = (label, r) => {
