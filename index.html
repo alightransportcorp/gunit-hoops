@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,6 +13,9 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>GUnit Hoops</title>
 <style>
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
+body,button,a,input,select{touch-action:manipulation}
+
 #dash-root{--dash-gutter:0;background:#0a1226}
 .gh{--bg:#0a1226;--panel:#131f3d;--panel2:#1c2c52;--line:#24365f;--baby:#a9d6f7;--white:#fff;--grey:#9aa7c2;--navy:#0a1226;--nav:#0e1932;color-scheme:dark;
 display:flex;flex-direction:column;min-height:100vh;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -777,7 +780,14 @@ startApp();
   });
   document.addEventListener('touchcancel', () => { if (!working) reset(); });
 })();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+// Block pinch zoom (iOS ignores user-scalable in some cases)
+['gesturestart','gesturechange','gestureend'].forEach((t) => document.addEventListener(t, (e) => e.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+if ('serviceWorker' in navigator) {
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; location.reload(); } });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
+}
 </script>
 </body>
 </html>
